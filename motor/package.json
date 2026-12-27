@@ -1,22 +1,19 @@
 {
   "name": "motor",
   "version": "0.1.0",
-  "description": "Motor do WhatsApp do Bunny Shoes (Electron + whatsapp-web.js)",
+  "description": "Motor do WhatsApp do Bunny Shoes (whatsapp-web.js + API local)",
   "type": "module",
-  "main": "src/main.js",
+  "main": "src/servidor-sem-janela.js",
   "scripts": {
-    "start": "electron .",
+    "start": "node src/servidor-sem-janela.js",
     "servidor": "node src/servidor-sem-janela.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "janela": "electron ."
   },
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
     "qrcode": "^1.5.4",
     "whatsapp-web.js": "^1.26.0"
-  },
-  "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
   }
 }

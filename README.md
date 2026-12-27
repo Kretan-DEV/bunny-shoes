@@ -4,7 +4,7 @@ Sistema de prospecção da J&T Express (C2C) do Matheus. Três partes:
 
 | Pasta | O que faz |
 |---|---|
-| `motor/` | Programa para Windows (Electron). Conecta no WhatsApp Web, guarda a **fila de envios** e só manda o que você aprovar, no máximo 35 contatos novos por dia por número. |
+| `motor/` | Motor que roda no seu PC. Conecta no WhatsApp Web, guarda a **fila de envios** e só manda o que você aprovar, no máximo 35 contatos novos por dia por número. |
 | `painel/` | Tela de aprovação (PWA). Abre no PC e pode ser instalada no celular. |
 | `buscador/` | Acha lojas no Google Maps e no Instagram pelo Apify, aplica as regras do cliente ideal e gera os candidatos para a E.D.I.T.H. |
 
@@ -22,10 +22,10 @@ Sistema de prospecção da J&T Express (C2C) do Matheus. Três partes:
    - `CONTAS=8770` (ou `8770,2571` para os dois números)
 5. Ligue o motor:
    ```
-   npm run motor
+   npm.cmd run motor
    ```
-   Na primeira vez aparece o QR Code: no celular, WhatsApp → Aparelhos conectados → Conectar.
-6. O painel abre sozinho. No celular (mesma rede Wi-Fi), acesse `http://IP-DO-PC:3535` e use "Adicionar à tela inicial".
+   O painel abre sozinho no navegador (http://localhost:3535). Na primeira vez aparece o QR Code no painel e no terminal: no celular, WhatsApp → Aparelhos conectados → Conectar. Deixe a janela do terminal aberta enquanto usar.
+6. (Mais tarde) Versão com janela própria (Electron): `npm i -D electron -w motor` e depois `npm.cmd run janela`. No celular (mesma rede Wi-Fi), acesse `http://IP-DO-PC:3535` e use "Adicionar à tela inicial".
 
 ## Buscar lojas
 

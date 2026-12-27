@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import qrcode from 'qrcode';
+import { exec } from 'node:child_process';
 import { criarWhatsApp } from './whatsapp.js';
 import { criarServidor, iniciarEnvios, Fila } from './servidor.js';
 
@@ -27,5 +28,11 @@ const contas = Object.fromEntries(CONTAS.map(c => [c, criarWhatsApp({
 })]));
 Object.values(contas).forEach(w => w.iniciar());
 
-criarServidor({ contas, fila }).listen(PORTA, () => console.log(`Motor em http://localhost:${PORTA}`));
+criarServidor({ contas, fila }).listen(PORTA, () => {
+  const url = `http://localhost:${PORTA}`;
+  console.log(`Motor ligado. Painel: ${url}  (deixe esta janela aberta)`);
+  // Abre o painel no navegador padrão.
+  const abrir = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open ${url}` : `xdg-open ${url}`;
+  exec(abrir, () => {});
+});
 iniciarEnvios({ contas, fila });

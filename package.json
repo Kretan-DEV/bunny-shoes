@@ -3,10 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "description": "CRM de prospecção da J&T Express: motor do WhatsApp, painel e buscador de lojas",
-  "workspaces": ["motor", "buscador"],
+  "workspaces": [
+    "motor",
+    "buscador"
+  ],
   "scripts": {
-    "motor": "npm start -w motor",
+    "motor": "npm run servidor -w motor",
     "buscar": "npm run buscar -w buscador --",
-    "test": "node --test motor/test/*.test.js buscador/test/*.test.js"
+    "test": "node --test motor/test/*.test.js buscador/test/*.test.js",
+    "janela": "npm run janela -w motor"
   }
 }

@@ -13,7 +13,8 @@ async function atualizar() {
 
     $('#contas').innerHTML = Object.entries(status).map(([c, s]) => `
       <div class="conta"><b>${esc(c)}</b> <span class="${s.pronto ? 'ok' : 'off'}">${s.pronto ? 'conectada' : (s.qr ? 'escaneie o QR no PC' : 'desconectada')}</span>
-      <div class="meta">${s.novosHoje} de ${s.limite} contatos novos hoje</div></div>`).join('');
+      <div class="meta">${s.novosHoje} de ${s.limite} contatos novos hoje</div>
+      ${s.qr ? `<p class="meta">No celular: WhatsApp → Aparelhos conectados → Conectar</p><img alt="QR" src="${MOTOR}/api/qr/${encodeURIComponent(c)}?t=${Date.now()}" width="220" height="220">` : ''}</div>`).join('');
     const sel = $('#contaSel');
     if (!sel.options.length) sel.innerHTML = Object.keys(status).map(c => `<option>${esc(c)}</option>`).join('');
 

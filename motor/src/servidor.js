@@ -2,6 +2,7 @@
 // Roda só no seu PC: http://localhost:3535
 
 import express from 'express';
+import qrcode from 'qrcode';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Fila, STATUS, saudacao } from './fila.js';
@@ -36,6 +37,13 @@ export function criarServidor({ contas, fila }) {
       novosHoje: fila.novosHoje(conta),
       limite: fila.limiteDiario,
     }])));
+  });
+
+  // QR Code da conta como imagem, para escanear pelo painel.
+  app.get('/api/qr/:conta', async (req, res) => {
+    const qr = contas[req.params.conta]?.estado.qr;
+    if (!qr) return res.sendStatus(404);
+    res.type('png').send(await qrcode.toBuffer(qr, { width: 260, margin: 1 }));
   });
 
   app.get('/api/mensagens-recebidas', (req, res) => {

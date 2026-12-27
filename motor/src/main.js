@@ -3,9 +3,13 @@
 
 import { app, BrowserWindow } from 'electron';
 import path from 'node:path';
-import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 import { criarWhatsApp } from './whatsapp.js';
 import { criarServidor, iniciarEnvios, Fila } from './servidor.js';
+
+// O .env fica na raiz do projeto (bunny-shoes/.env).
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.env') });
 
 const PORTA = Number(process.env.PORTA || 3535);
 const CONTAS = (process.env.CONTAS || '8770').split(',').map(s => s.trim()).filter(Boolean);

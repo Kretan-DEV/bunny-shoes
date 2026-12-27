@@ -1,10 +1,14 @@
 // Mesmo motor, sem a janela do Electron (bom para deixar rodando em segundo plano).
 // Uso: npm run servidor -w motor   →  abra http://localhost:3535
-import 'dotenv/config';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 import qrcode from 'qrcode';
 import { criarWhatsApp } from './whatsapp.js';
 import { criarServidor, iniciarEnvios, Fila } from './servidor.js';
+
+// O .env fica na raiz do projeto (bunny-shoes/.env).
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.env') });
 
 const PORTA = Number(process.env.PORTA || 3535);
 const CONTAS = (process.env.CONTAS || '8770').split(',').map(s => s.trim()).filter(Boolean);

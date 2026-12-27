@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunny Shoes · Painel</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#c8102e">
+  <style>
+    :root { --red:#c8102e; --bg:#f6f6f4; --card:#fff; --ink:#1b1b1b; --mute:#6b6b6b; --line:#e4e4e0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--red); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { font-size:18px; margin:0; }
+    main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+    section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+    h2 { font-size:15px; margin:0 0 10px; }
+    .contas { display:flex; gap:12px; flex-wrap:wrap; }
+    .conta { border:1px solid var(--line); border-radius:8px; padding:10px 12px; min-width:200px; }
+    .ok { color:#1a7f37; } .off { color:var(--red); }
+    .item { display:flex; gap:10px; align-items:flex-start; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); }
+    .item:first-of-type { border-top:0; }
+    .meta { color:var(--mute); font-size:13px; }
+    button { border:0; border-radius:6px; padding:7px 12px; font:inherit; cursor:pointer; }
+    .sim { background:#1a7f37; color:#fff; } .nao { background:#eee; }
+    form { display:grid; grid-template-columns: 1fr 1fr 110px; gap:8px; }
+    form textarea { grid-column:1 / -1; min-height:60px; }
+    input, select, textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; }
+    .vazio { color:var(--mute); }
+    @media (max-width:600px){ form { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>Bunny Shoes · Painel</h1><span id="hora"></span></header>
+  <main>
+    <section><h2>Contas do WhatsApp</h2><div class="contas" id="contas"></div></section>
+
+    <section>
+      <h2>Aguardando sua aprovação</h2>
+      <div id="pendentes"></div>
+      <button class="sim" id="aprovarTodos" style="margin-top:10px">Aprovar todos</button>
+    </section>
+
+    <section>
+      <h2>Nova mensagem</h2>
+      <form id="nova">
+        <input name="telefone" placeholder="Telefone (81 9...)" required>
+        <input name="nome" placeholder="Nome da loja">
+        <select name="conta" id="contaSel"></select>
+        <select name="tipo">
+          <option value="saudacao">Saudação (contato novo)</option>
+          <option value="texto">Mensagem escrita</option>
+        </select>
+        <textarea name="texto" placeholder="Texto (só para mensagem escrita)"></textarea>
+        <button class="sim" type="submit">Colocar na fila</button>
+      </form>
+    </section>
+
+    <section><h2>Mensagens recebidas</h2><div id="recebidas"></div></section>
+    <section><h2>Enviadas e erros de hoje</h2><div id="historico"></div></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

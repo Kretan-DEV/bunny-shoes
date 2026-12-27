@@ -1,0 +1,13 @@
+{
+  "name": "buscador",
+  "version": "0.1.0",
+  "description": "Buscador de lojas para a J&T (Google Maps + Instagram via Apify)",
+  "type": "module",
+  "scripts": {
+    "buscar": "node src/buscar.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

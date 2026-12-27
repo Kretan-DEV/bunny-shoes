@@ -1,0 +1,12 @@
+{
+  "name": "bunny-shoes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CRM de prospecção da J&T Express: motor do WhatsApp, painel e buscador de lojas",
+  "workspaces": ["motor", "buscador"],
+  "scripts": {
+    "motor": "npm start -w motor",
+    "buscar": "npm run buscar -w buscador --",
+    "test": "node --test motor/test/*.test.js buscador/test/*.test.js"
+  }
+}

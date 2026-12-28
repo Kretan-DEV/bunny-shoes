@@ -27,6 +27,11 @@ test('quem envia por excursão fica de fora', () => {
   assert.match(r.motivos[0], /excursão/);
 });
 
+test('PI e MA agora ficam de fora', () => {
+  const r = avaliarLoja({ nome: 'Moda Teresina', bio: 'Fábrica, enviamos para todo o Brasil (86) 99999-1111', seguidores: 30000 });
+  assert.equal(r.aprovada, false);
+});
+
 test('fora da região fica de fora', () => {
   const r = avaliarLoja({ nome: 'Loja SP', bio: 'Enviamos para todo o Brasil (11) 98888-7777', seguidores: 50000 });
   assert.equal(r.aprovada, false);

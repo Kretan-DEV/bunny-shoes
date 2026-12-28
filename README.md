@@ -33,7 +33,7 @@ Sistema de prospecção da J&T Express (C2C) do Matheus. Três partes:
 npm run buscar -- --cidade "Surubim" --uf PE --nichos "moda,jeans,confecção"
 ```
 Gera `buscador/candidatos-surubim.json` com:
-- `candidatos`: passam no filtro (envio para o Brasil/Correios, pacote leve, região PB/PE/PI/MA), com nota e motivo
+- `candidatos`: passam no filtro (envio para o Brasil/Correios, pacote leve, região PB/PE), com nota e motivo
 - `fora`: cortados (excursão, produto pesado, fora da região)
 
 Para não repetir lojas do CRM, passe a exportação: `--crm crm.json`.

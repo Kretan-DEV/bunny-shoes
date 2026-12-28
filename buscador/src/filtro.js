@@ -1,8 +1,9 @@
 // Regras do cliente ideal da J&T (C2C): quem gera muito pacote leve e posta nos Correios.
 // Cada loja recebe uma nota e um motivo, para você entender por que entrou ou saiu.
 
+// Área de atuação: só PB e PE (foco atual em PE).
 const DDD_UF = {
-  PB: ['83'], PE: ['81', '87'], PI: ['86', '89'], MA: ['98', '99'],
+  PB: ['83'], PE: ['81', '87'],
 };
 export const UFS_ALVO = Object.keys(DDD_UF);
 
